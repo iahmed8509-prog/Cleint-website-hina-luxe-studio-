@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hina Luxe Studio — Bridal Makeup, Aesthetics, Hair &amp; Academy, Doda</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap');
+
+  :root{
+    --ivory: #FBF6EF;
+    --paper: #F5EEE3;
+    --bordeaux: #5C1A2B;
+    --bordeaux-2: #48141F;
+    --gold: #AD8A4E;
+    --gold-light: #D3B57E;
+    --rose: #D9A9A0;
+    --ink: #2B211E;
+    --stone: #8A7C6E;
+    --line: rgba(43,33,30,0.12);
+    --line-gold: rgba(173,138,78,0.35);
+    --display: 'Fraunces', serif;
+    --body: 'Jost', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  .float-actions{
+    position:fixed; bottom:24px; right:24px; z-index:200;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .float-btn{
+    width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ivory); text-decoration:none;
+    box-shadow:0 8px 24px rgba(43,33,30,0.25);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .float-btn:hover{ opacity:0.9; transform:translateY(-2px); }
+  .float-btn svg{ width:24px; height:24px; }
+  .float-btn.call{ background:var(--bordeaux); }
+  .float-btn.whatsapp{ background:#25D366; }
+  @media (max-width:480px){
+    .float-actions{ right:16px; bottom:16px; }
+  }
+  body{
+    background:var(--ivory); color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  .eyebrow{
+    font-family:var(--body); font-size:12.5px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:12px; font-weight:500;
+  }
+  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--gold); }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,246,239,0.9); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; height:84px; }
+  .logo{
+    font-family:var(--display); font-style:italic; font-weight:600; font-size:23px;
+    letter-spacing:0.01em; color:var(--bordeaux);
+  }
+  .navlinks{
+    display:flex; gap:36px; font-size:14px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--ink); font-weight:500;
+  }
+  .navlinks a{ text-decoration:none; position:relative; padding-bottom:4px; }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navcta{
+    font-size:13.5px; letter-spacing:0.06em; text-transform:uppercase; font-weight:500;
+    background:var(--bordeaux); color:var(--ivory); padding:12px 24px; text-decoration:none;
+    border:1px solid var(--bordeaux); transition:opacity .2s ease;
+  }
+  .navcta:hover{ opacity:0.85; }
+  @media (max-width:860px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; background:var(--paper); overflow:hidden;
+    padding:76px 0 90px;
+  }
+  .hero-vine{
+    position:absolute; top:0; right:-6%; width:52%; height:100%; opacity:0.9; z-index:0;
+    pointer-events:none;
+  }
+  @media (max-width:760px){ .hero-vine{ width:78%; opacity:0.5; right:-20%; } }
+  .hero-inner{ position:relative; z-index:2; max-width:640px; }
+  .hero h1{
+    font-family:var(--display); font-weight:600; color:var(--bordeaux);
+    font-size:clamp(40px, 6.4vw, 68px); line-height:1.04; letter-spacing:-0.01em;
+  }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .hero-sub{
+    font-size:16.5px; line-height:1.75; color:#5C5147; max-width:42ch; margin-top:24px;
+  }
+  .hero-ctas{ display:flex; gap:16px; margin-top:36px; flex-wrap:wrap; }
+  .btn-primary, .btn-ghost{
+    font-size:13.5px; letter-spacing:0.06em; text-transform:uppercase; font-weight:500;
+    padding:15px 28px; text-decoration:inline-block; display:inline-block;
+  }
+  .btn-primary{ background:var(--bordeaux); color:var(--ivory); border:1px solid var(--bordeaux); transition:opacity .2s; }
+  .btn-primary:hover{ opacity:0.85; }
+  .btn-ghost{ border:1px solid var(--ink); color:var(--ink); transition:border-color .2s, background .2s; }
+  .btn-ghost:hover{ border-color:var(--gold); background:rgba(173,138,78,0.08); }
+
+  /* ---------- MARQUEE ---------- */
+  .strip{
+    background:var(--bordeaux); color:var(--ivory); padding:13px 0; overflow:hidden; white-space:nowrap;
+  }
+  .strip-track{
+    display:inline-flex; gap:44px; animation:scroll 26s linear infinite;
+    font-size:13px; letter-spacing:0.14em; text-transform:uppercase; font-weight:500;
+  }
+  .strip-track span{ opacity:0.88; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  section{ padding:104px 0; }
+  @media (max-width:640px){ section{ padding:66px 0; } }
+  .sec-head{ max-width:640px; margin-bottom:56px; }
+  .sec-head h2{
+    font-family:var(--display); font-weight:600; color:var(--bordeaux);
+    font-size:clamp(30px, 4.2vw, 44px); letter-spacing:-0.01em; line-height:1.1; margin-top:16px;
+  }
+  .sec-head p{ font-size:15.5px; line-height:1.75; color:#5C5147; margin-top:16px; max-width:56ch; }
+
+  /* ---------- DIVIDER ---------- */
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    padding:0; margin:0 auto;
+  }
+  .divider svg{ width:120px; height:16px; }
+  .divider-wrap{ text-align:center; padding:40px 0; }
+
+  /* ---------- SERVICES (editorial menu style) ---------- */
+  .services{ background:var(--ivory); }
+  .service-row{
+    border-top:1px solid var(--line);
+    padding:38px 0;
+    display:grid; grid-template-columns:0.9fr 1.6fr 1fr; gap:32px; align-items:start;
+  }
+  .service-row:last-child{ border-bottom:1px solid var(--line); }
+  @media (max-width:820px){
+    .service-row{ grid-template-columns:1fr; gap:14px; }
+  }
+  .service-name{
+    font-family:var(--display); font-weight:600; font-style:italic; color:var(--bordeaux);
+    font-size:23px; line-height:1.25;
+  }
+  .service-offerings{ font-size:14.5px; line-height:1.8; color:#4A403A; }
+  .service-highlight{
+    font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--gold);
+    font-weight:500; line-height:1.7;
+    border-left:1px solid var(--line-gold); padding-left:16px;
+  }
+  @media (max-width:820px){ .service-highlight{ border-left:none; padding-left:0; } }
+
+  /* ---------- ACADEMY FEATURE ---------- */
+  .academy{ background:var(--bordeaux); color:var(--ivory); position:relative; overflow:hidden; }
+  .academy .eyebrow{ color:var(--rose); }
+  .academy .eyebrow::before{ background:var(--rose); }
+  .academy-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; position:relative; z-index:2; }
+  @media (max-width:860px){ .academy-grid{ grid-template-columns:1fr; } }
+  .academy h2{
+    font-family:var(--display); font-weight:600; font-size:clamp(28px,3.8vw,40px); line-height:1.1; margin-top:14px;
+  }
+  .academy h2 em{ font-style:italic; color:var(--gold-light); }
+  .academy p{ font-size:15.5px; line-height:1.8; color:rgba(251,246,239,0.75); margin-top:18px; max-width:46ch; }
+  .academy-points{ list-style:none; margin-top:26px; }
+  .academy-points li{
+    padding:14px 0; border-top:1px solid rgba(251,246,239,0.16);
+    font-size:14.5px; letter-spacing:0.02em;
+  }
+  .academy-points li:last-child{ border-bottom:1px solid rgba(251,246,239,0.16); }
+  .academy-courses{
+    border:1px solid rgba(251,246,239,0.22); padding:36px;
+  }
+  .academy-courses .lbl{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--rose); margin-bottom:18px;
+  }
+  .academy-courses ul{ list-style:none; }
+  .academy-courses li{
+    font-family:var(--display); font-style:italic; font-size:19px; padding:12px 0;
+    border-top:1px solid rgba(251,246,239,0.14);
+  }
+  .academy-courses li:first-child{ border-top:none; padding-top:0; }
+
+  /* ---------- WHY / TRUST ---------- */
+  .why{ background:var(--paper); }
+  .why-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:820px){ .why-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-card{ background:var(--paper); padding:34px 26px; }
+  .stats-strip{ background:var(--ivory); padding:56px 0; }
+  .stat-box{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    max-width:280px; margin:0 auto; padding:34px 30px;
+    background:var(--paper); border:1px solid var(--line-gold);
+  }
+  .stat-box .num{
+    font-family:var(--display); font-weight:600; color:var(--bordeaux);
+    font-size:44px; line-height:1;
+  }
+  .stat-box .lbl{
+    margin-top:10px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--stone); font-weight:500;
+  }
+  .why-card h4{
+    font-family:var(--display); font-weight:600; font-style:italic; color:var(--bordeaux); font-size:19px; margin-bottom:10px;
+  }
+  .why-card p{ font-size:14px; line-height:1.65; color:#5C5147; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ background:var(--ivory); }
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact h2{
+    font-family:var(--display); font-weight:600; color:var(--bordeaux);
+    font-size:clamp(30px,4.4vw,46px); line-height:1.05; letter-spacing:-0.01em; margin-top:16px;
+  }
+  .contact h2 em{ font-style:italic; color:var(--gold); }
+  .contact-sub{ color:#5C5147; font-size:15.5px; margin-top:18px; max-width:44ch; line-height:1.75; }
+  .contact-ctas{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; }
+
+  .info-card{ border:1px solid var(--line); padding:36px; background:var(--paper); }
+  .info-row{ padding:18px 0; border-bottom:1px solid var(--line); }
+  .info-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .info-row:first-child{ padding-top:0; }
+  .info-row .lbl{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--stone); margin-bottom:6px; }
+  .info-row .val{ font-size:16px; line-height:1.5; }
+  .info-row .val a{ text-decoration:none; }
+
+  footer{
+    background:var(--bordeaux); color:rgba(251,246,239,0.55);
+    padding:30px 0; font-size:12.5px; letter-spacing:0.03em;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- FLOATING ACTIONS ---------- */
+  .floating-actions{
+    position:fixed; right:20px; bottom:20px; z-index:80;
+    display:flex; flex-direction:column; gap:12px; align-items:flex-end;
+  }
+  .fab{
+    width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    text-decoration:none; box-shadow:0 6px 18px rgba(43,33,30,0.28);
+    border:1px solid rgba(43,33,30,0.08); transition:transform .2s ease;
+  }
+  .fab:hover{ transform:translateY(-3px); }
+  .fab svg{ width:22px; height:22px; }
+  .fab-call{ background:var(--bordeaux); }
+  .fab-wa{ background:#2FAE60; }
+  .fab-map{ background:var(--gold); }
+  .fab-label{
+    position:absolute; right:64px; background:var(--ink); color:var(--ivory);
+    font-size:12px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500;
+    padding:6px 12px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .18s ease;
+  }
+  .fab:hover .fab-label{ opacity:1; }
+  @media (max-width:560px){
+    .fab-label{ display:none; }
+    .fab{ width:48px; height:48px; }
+    .floating-actions{ right:14px; bottom:14px; gap:10px; }
+  }
+
+
+  /* ---------- SERVICE ICONS ---------- */
+  .service-icon{ width:48px; height:48px; flex-shrink:0; }
+  .service-icon svg{ width:100%; height:100%; }
+  .service-head{ display:flex; align-items:flex-start; gap:18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">Hina Luxe Studio</div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#academy">Academy</a>
+      <a href="#why">Studio</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="navcta" href="#contact">Book Appointment</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hero-vine" viewBox="0 0 500 700" xmlns="http://www.w3.org/2000/svg">
+    <path d="M420 10 C 380 90, 460 140, 400 220 C 340 300, 440 340, 380 420 C 320 500, 420 540, 360 620 C 320 670, 300 690, 260 700"
+      fill="none" stroke="#AD8A4E" stroke-width="1.4" opacity="0.55"/>
+    <circle cx="420" cy="10" r="4" fill="#AD8A4E" opacity="0.6"/>
+    <path d="M400 220 C 430 210, 450 230, 440 255 C 430 278, 400 275, 395 250 C 391 232, 405 218, 400 220 Z" fill="none" stroke="#AD8A4E" stroke-width="1.2" opacity="0.5"/>
+    <path d="M380 420 C 350 410, 335 435, 350 455 C 365 473, 392 465, 393 440 C 393 425, 385 418, 380 420 Z" fill="none" stroke="#AD8A4E" stroke-width="1.2" opacity="0.5"/>
+    <path d="M360 620 C 390 610, 410 630, 398 652 C 386 672, 358 665, 358 640 C 358 628, 365 620, 360 620 Z" fill="none" stroke="#AD8A4E" stroke-width="1.2" opacity="0.5"/>
+    <path d="M400 220 C 370 205, 350 215, 348 195" fill="none" stroke="#AD8A4E" stroke-width="1" opacity="0.4"/>
+    <path d="M380 420 C 410 405, 425 415, 428 395" fill="none" stroke="#AD8A4E" stroke-width="1" opacity="0.4"/>
+    <path d="M360 620 C 330 610, 315 620, 312 600" fill="none" stroke="#AD8A4E" stroke-width="1" opacity="0.4"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="eyebrow">Bridal · Aesthetics · Hair · Academy — Doda</div>
+      <h1>Beauty, drawn<br>with <em>intention.</em></h1>
+      <p class="hero-sub">Hina Luxe Studio brings bridal artistry, advanced aesthetics, hair care and a certified makeup academy together under one roof — every service finished with premium products and careful hands.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">Book Appointment</a>
+        <a class="btn-ghost" href="#services">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>HD BRIDAL MAKEUP</span><span>✦</span>
+    <span>FDA-APPROVED MACHINERY</span><span>✦</span>
+    <span>L'ORÉAL · MATRIX PRODUCTS</span><span>✦</span>
+    <span>HD BRIDAL MAKEUP</span><span>✦</span>
+    <span>FDA-APPROVED MACHINERY</span><span>✦</span>
+    <span>L'ORÉAL · MATRIX PRODUCTS</span><span>✦</span>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="wrap">
+    <div class="stat-box">
+      <div class="num">100+</div>
+      <div class="lbl">Happy Clients Served</div>
+    </div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The Menu</div>
+      <h2>Our Services</h2>
+      <p>Five studio disciplines, each built around a specific standard of finish.</p>
+    </div>
+
+    <div class="service-row">
+      <div class="service-head"><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#AD8A4E" stroke-width="1.3"><path d="M24 6 C 18 6 14 11 14 17 C 14 24 19 28 24 33 C 29 28 34 24 34 17 C 34 11 30 6 24 6 Z"/><path d="M24 33 L24 42"/><circle cx="24" cy="17" r="3.2"/><path d="M14 17 C 10 17 8 20 9 24" opacity="0.5"/><path d="M34 17 C 38 17 40 20 39 24" opacity="0.5"/></svg></div><div class="service-name">Bridal Makeup</div></div>
+      <div class="service-offerings">HD Bridal Makeup, Airbrush Makeup, Pre-Wedding Grooming, Engagement &amp; Party Looks.</div>
+      <div class="service-highlight">Customized Pre-Wedding<br>Skin Consultations</div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-head"><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#AD8A4E" stroke-width="1.3"><circle cx="24" cy="20" r="12"/><path d="M24 8 L24 4" /><path d="M32.5 11.5 L35.5 8.5"/><path d="M15.5 11.5 L12.5 8.5"/><path d="M18 24 C 18 27 20.5 29 24 29 C 27.5 29 30 27 30 24" opacity="0.6"/><path d="M24 32 C 24 32 20 38 24 44 C 28 38 24 32 24 32 Z" opacity="0.5"/></svg></div><div class="service-name">Advanced Aesthetics</div></div>
+      <div class="service-offerings">HydraFacial, Laser Hair Reduction, Microneedling, Chemical Peels, BB Glow Treatment.</div>
+      <div class="service-highlight">FDA-Approved Foreign<br>Machinery &amp; Safe Protocols</div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-head"><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#AD8A4E" stroke-width="1.3"><path d="M14 8 C 12 16 12 24 16 32 C 18 36 21 40 24 44"/><path d="M24 8 C 22 16 22 24 26 32 C 28 36 27 40 26 44" opacity="0.7"/><path d="M34 8 C 33 16 34 24 30 32 C 29 36 27 40 26 44" opacity="0.5"/><path d="M14 8 C 18 6 30 6 34 8" opacity="0.6"/></svg></div><div class="service-name">Hair Styling &amp; Care</div></div>
+      <div class="service-offerings">Hair Spa, Hair Smoothening, Keratin Treatment, Global Hair Coloring, Balayage, Advanced Hair Cuts.</div>
+      <div class="service-highlight">International Brands —<br>L'Oréal, Matrix &amp; More</div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-head"><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#AD8A4E" stroke-width="1.3"><path d="M18 44 C 14 34 14 24 18 16 C 20 12 24 10 24 10 C 24 10 28 12 30 16 C 34 24 34 34 30 44" opacity="0.8"/><ellipse cx="24" cy="14" rx="5" ry="4.5"/><path d="M18 44 L30 44"/></svg></div><div class="service-name">Nails &amp; Lashes</div></div>
+      <div class="service-offerings">Gel Nail Extensions, Acrylic Nail Art, Manicure/Pedicure, Permanent Eyelash Extensions, Eyelash Lifting, Lip Pigmentation, Microblading.</div>
+      <div class="service-highlight">Premium Hygiene Standards<br>&amp; Long-Lasting Finishes</div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-head"><div class="service-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#AD8A4E" stroke-width="1.3"><path d="M6 18 L24 10 L42 18 L24 26 Z"/><path d="M14 22 L14 32 C 14 32 18 36 24 36 C 30 36 34 32 34 32 L34 22" opacity="0.7"/><path d="M42 18 L42 30" opacity="0.5"/><circle cx="42" cy="32" r="1.4" fill="#AD8A4E" stroke="none" opacity="0.6"/></svg></div><div class="service-name">Makeup Academy</div></div>
+      <div class="service-offerings">Basic to Advanced Makeup Courses, Self-Makeup Workshops.</div>
+      <div class="service-highlight">100% Practical Training</div>
+    </div>
+  </div>
+</section>
+
+<section class="academy" id="academy">
+  <div class="wrap academy-grid">
+    <div>
+      <div class="eyebrow">Learn With Us</div>
+      <h2>Train to become<br>a certified <em>artist.</em></h2>
+      <p>The Hina Luxe Academy trains students from first brushstroke to bridal-ready skill, with hands-on studio practice throughout.</p>
+      <ul class="academy-points">
+        <li>100% practical, studio-based training</li>
+        <li>Learn on real bridal &amp; client projects</li>
+      </ul>
+    </div>
+    <div class="academy-courses">
+      <div class="lbl">Courses Offered</div>
+      <ul>
+        <li>Basic to Advanced Makeup Courses</li>
+        <li>Self-Makeup Workshops</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The Studio Standard</div>
+      <h2>Why Hina Luxe</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <h4>Certified Training</h4>
+        <p>100% practical instruction across every course.</p>
+      </div>
+      <div class="why-card">
+        <h4>Safe Technology</h4>
+        <p>FDA-approved foreign machinery used across every aesthetic treatment.</p>
+      </div>
+      <div class="why-card">
+        <h4>Premium Brands</h4>
+        <p>International product lines including L'Oréal and Matrix throughout.</p>
+      </div>
+      <div class="why-card">
+        <h4>Hygiene First</h4>
+        <p>Premium hygiene standards maintained across nails, lashes and skin work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Visit The Studio</div>
+      <h2>Book Your<br><em>Appointment</em></h2>
+      <p class="contact-sub">Reach out to book a bridal consultation, an aesthetics session, or to enquire about the academy's next batch.</p>
+      <div class="contact-ctas">
+        <a class="btn-primary" href="tel:+919541751589">Call Studio</a>
+        <a class="btn-ghost" href="https://wa.me/919541751589?text=Hi%20Hina%20Luxe%20Studio%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services%20and%20book%20an%20appointment.">WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-row">
+        <div class="lbl">Studio</div>
+        <div class="val">Hina Luxe Studio</div>
+      </div>
+      <div class="info-row">
+        <div class="lbl">Location</div>
+        <div class="val">Doda, Jammu &amp; Kashmir</div>
+      </div>
+      <div class="info-row">
+        <div class="lbl">Phone</div>
+        <div class="val">9541751589</div>
+      </div>
+      <div class="info-row">
+        <div class="lbl">WhatsApp</div>
+        <div class="val">9541751589</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+    <span>HINA LUXE STUDIO — DODA, J&amp;K</span>
+    <span>BRIDAL · AESTHETICS · HAIR · ACADEMY</span>
+  </div>
+  <div class="wrap" style="width:100%; text-align:center; margin-top:14px; font-size:11.5px; letter-spacing:0.04em; opacity:0.75;">
+    Designed &amp; Developed by FluxCode Tech
+  </div>
+</footer>
+
+<!-- ---------- FLOATING CALL/WHATSAPP ---------- -->
+<div class="float-actions">
+  <a class="float-btn call" href="tel:+919541751589" aria-label="Call us">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+  <a class="float-btn whatsapp" href="https://wa.me/919541751589?text=Hi%20Hina%20Luxe%20Studio%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services%20and%20book%20an%20appointment." aria-label="WhatsApp us">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.09c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.11.11-1.79-.11a16.4 16.4 0 0 1-1.63-.6 12.9 12.9 0 0 1-5.08-4.49c-.37-.51-.75-1.11-.75-1.8 0-.68.36-1.02.49-1.16.13-.15.28-.19.38-.19h.35c.12 0 .27-.02.42.32.16.35.53 1.23.58 1.32.05.09.08.2.02.32-.06.13-.09.2-.18.31-.09.11-.19.24-.27.32-.09.09-.18.19-.08.37.11.19.48.8 1.03 1.29.71.63 1.31.83 1.5.93.19.09.3.08.41-.04.11-.13.47-.55.6-.74.13-.19.25-.15.42-.09.17.06 1.09.51 1.28.61.19.09.31.14.36.22.05.09.05.5-.19 1.18z"/></svg>
+  </a>
+</div>
+
+</body>
+</html>
